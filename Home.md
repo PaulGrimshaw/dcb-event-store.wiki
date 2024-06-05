@@ -17,4 +17,4 @@ The purpose of this event-store and event-handling libraries are to fulfil the f
 
 ## License 
 
-Licensed under an [MIT license](./LICENSE.md)
+Licensed under an [MIT license](https://github.com/sennentech/dcb-event-sourced/blob/main/LICENSE.md)
