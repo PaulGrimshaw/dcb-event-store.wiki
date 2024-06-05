@@ -1,5 +1,3 @@
-## Command Handler
-
 An example of a command handler to register a new course is outlined below in its simplest form. This involves a Write Model to check that a Course with the same ID does not already exist prior to publishing a new event:
 
 ### Event
