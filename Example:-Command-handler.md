@@ -1,6 +1,6 @@
 An example of a command handler to register a new course is outlined below in its simplest form. This involves a Write Model to check that a Course with the same ID does not already exist prior to publishing a new event:
 
-### Event
+# Event
 
 Let's introduce an event, implemented as a class here (class is an optional approach). It takes a _courseId_, _title_ and _capacity_ in the constructor.
 
@@ -17,7 +17,7 @@ export class CourseWasRegisteredEvent implements EsEvent {
 }
 ```
 
-### Write model
+# Write model
 
 The write model (_EventHandlerWithState_) is an object that defines what events are of interest, what the default state should be and how any event seen by the handler affect that state.
 
@@ -61,7 +61,7 @@ export const CourseExists = (
 const courseExists = CourseExists("course-1234")
 ```
 
-### Command handler example:
+# Command handler:
 
 We can use our _reconsitute_ function to rebuild the _WriteModel_, check its state and append the events:
 
@@ -88,7 +88,7 @@ In this example, the `append` would fail if another user created a course with t
 
 This is one of the guarantees the library provides.
 
-#### Multiple WriteModels
+# Multiple WriteModels
 
 Often you will have multiple checks to do. We advise you separate each of these checks into small, granular _WriteModels_ each with its own dedicated purpose.
 
