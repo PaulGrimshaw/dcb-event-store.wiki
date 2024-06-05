@@ -1,3 +1,5 @@
+# Dynamic Consistency Boundary Event Store for Node.js/TypeScript
+
 Implementation of the Dynamic Consistency Boundary pattern for Node.js/TypeScript as [described by Sara Pellegrini](https://sara.event-thinking.io/2023/04/kill-aggregate-chapter-1-I-am-here-to-kill-the-aggregate.html).
 
 This repository contains the key concepts (event store and event handling) and specific implementations for different backend persistence layers (currently only Postgres). There is also an example CLI application, following Sara's Course/Students example implemented using this pattern.
