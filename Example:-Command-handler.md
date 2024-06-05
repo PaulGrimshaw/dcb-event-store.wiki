@@ -1,7 +1,6 @@
 An example of a command handler to register a new course is outlined below in its simplest form. This involves a Write Model to check that a Course with the same ID does not already exist prior to publishing a new event:
 
-# Event
-
+# Event to be stored
 Let's introduce an event, implemented as a class here (class is an optional approach). It takes a _courseId_, _title_ and _capacity_ in the constructor.
 
 ```typescript
