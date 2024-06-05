@@ -1,21 +1,17 @@
-# Dynamic Consistency Boundary Event Store for Node.js/TypeScript
+# Dynamic Consistency Boundary Event Store for nodejs/typescript
 
-Implementation of the Dynamic Consistency Boundary pattern for Node.js/TypeScript as [described by Sara Pellegrini](https://sara.event-thinking.io/2023/04/kill-aggregate-chapter-1-I-am-here-to-kill-the-aggregate.html).
+Implementation of the Dynamic Consistency Boundary pattern for nodejs/typescript [described by Sara Pellegrini](https://sara.event-thinking.io/2023/04/kill-aggregate-chapter-1-I-am-here-to-kill-the-aggregate.html)
 
-This repository contains the key concepts (event store and event handling) and specific implementations for different backend persistence layers (currently only Postgres). There is also an example CLI application, following Sara's Course/Students example implemented using this pattern.
+This repository contains the key concepts (event-store and event-handling) as well as specific implementations of each of these against different backend persistence layers (currently only Postgres). There is also an example CLI application, following Sara's Course/Students example implemented using this pattern.
 
 ## Prerequisites
 
-- Understanding of event-sourcing and projections.
-- Read the article series by Sara Pellegrini.
-- Familiarity with Domain Driven Design concepts such as the Aggregate, Entities, and Consistency Boundaries.
+It is important to have an understanding of the concepts of event-sourcing and projections before you start. Additionally read the article series above from Sara. An understanding of Domain Driven Design concepts such as the Aggregate (though we pretty much eliminate this here), Entities and Consistency Boundaries will help.
 
 ## Purpose
 
-- Querying the event store in a Command Handler prior to appending events to determine if the system is in a valid state.
-- Publishing new events to the event store while guaranteeing no relevant events have been added in the meantime (avoiding race conditions).
-- Enable a registry of Event Handlers (e.g., Projections, Process Managers) to update state or take other actions based on events. These can be updated synchronously with event publishing if required, avoiding the complexities of eventual consistency.
+The purpose of this event-store and event-handling libraries are to fulfil the following:
 
-## License
-
-Licensed under an [MIT license](./LICENSE.md).
+-   Querying the event-store in a Command Handler prior to appending events to determine if the system is in a valid state.
+-   Publishing new events to the event-store, while guaranteeing no _relevant_ events have been added in the meantime (avoids race conditions).
+-   Enable a registry of Event Handlers (e.g. Projections, Process Managers) to update state or take other actions based on events. These can be updated synchronously with event publishes if required, avoiding the complexities of eventual consistency.
