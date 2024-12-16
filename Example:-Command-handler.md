@@ -133,7 +133,7 @@ The command handler to subscribe a student might check for both existence of the
 
 ```typescript
 const subscribeStudentToCourse: async ({ courseId, studentId }) => {
-    const { state, appendCondition } = await reconstitute(eventStore, {
+    const { state, appendCondition } = await buildDecisionModel(eventStore, {
         courseExists: CourseExists(courseId),
         courseCapacity: CourseCapacity(courseId)
     })
