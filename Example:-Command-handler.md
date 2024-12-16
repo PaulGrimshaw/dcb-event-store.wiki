@@ -1,4 +1,4 @@
-An example of a command handler to register a new course is outlined below in its simplest form. This involves a Write Model to check that a Course with the same ID does not already exist prior to publishing a new event:
+An example of a command handler to register a new course is outlined below in its simplest form. This involves a Decision Model to check that a Course with the same ID does not already exist prior to publishing a new event:
 
 # Event to be stored
 Let's introduce an event, implemented as a class here (class is an optional approach). It takes a _courseId_, _title_ and _capacity_ in the constructor.
@@ -16,9 +16,9 @@ export class CourseWasRegisteredEvent implements EsEvent {
 }
 ```
 
-# Write model
+# Decision model
 
-The write model (_EventHandlerWithState_) is an object that defines what events are of interest, what the default state should be and how any event seen by the handler affect that state.
+The decision model (_EventHandlerWithState_) is an object that defines what events are of interest, what the default state should be and how any event seen by the handler affect that state.
 
 This example _DecisionModel_ is interested only in _courseWasRegistered_ event for courses with Id `course-1234`. The handler has a "default state" (_init_) of `false` (doesn't exist). Everytime a _courseWasRegistered_ is received, this state is changed to `true`.
 
