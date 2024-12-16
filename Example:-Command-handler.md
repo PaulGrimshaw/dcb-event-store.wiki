@@ -20,7 +20,7 @@ export class CourseWasRegisteredEvent implements EsEvent {
 
 The write model (_EventHandlerWithState_) is an object that defines what events are of interest, what the default state should be and how any event seen by the handler affect that state.
 
-This example _WriteModel_ is interested only in _courseWasRegistered_ event for courses with Id `course-1234`. The handler has a "default state" (_init_) of `false` (doesn't exist). Everytime a _courseWasRegistered_ is received, this state is changed to `true`.
+This example _DecisionModel_ is interested only in _courseWasRegistered_ event for courses with Id `course-1234`. The handler has a "default state" (_init_) of `false` (doesn't exist). Everytime a _courseWasRegistered_ is received, this state is changed to `true`.
 
 Each eventHandler function (e.g. `courseWasRegistered`) receives the eventEnvelope and the current state, and returns the new state. Note here we have not used either of these parameters (in fact they could be ommitted)
 
@@ -40,7 +40,7 @@ const courseExists = (
 })
 ```
 
-For convenenience, we can wrap the construction of this _WriteModel_ in a closure, passing in the _tags_ to filter (e.g. `courseId`):
+For convenenience, we can wrap the construction of this _DecisionModel_ in a closure, passing in the _tags_ to filter (e.g. `courseId`):
 
 ```typescript
 export const CourseExists = (
@@ -62,12 +62,12 @@ const courseExists = CourseExists("course-1234")
 
 # Command handler:
 
-We can use our _reconsitute_ function to rebuild the _WriteModel_, check its state and append the events:
+We can use our _buildDecisionModel_ function to rebuild the _DecisionModel_, check its state and append the events:
 
 ```typescript
 const registerCourseCommandHandler = async (course: { id: string; title: string; capacity: number }) => {
     const { id, title, capacity } = course
-    const { state, appendCondition } = await reconstitute(eventStore, {
+    const { state, appendCondition } = await buildDecisionModel(eventStore, {
         courseExists: CourseExists(id)
     })
 
@@ -81,17 +81,17 @@ const registerCourseCommandHandler = async (course: { id: string; title: string;
 }
 ```
 
-The `reconsitute` function will take care of deciding which events each handler requires, efficiently querying the event store and applying them to the state. It returns a pre-built _AppendCondition_ that can be passed with the subsequent `append` method.
+The `buildDecisionModel` function will take care of deciding which events each handler requires, efficiently querying the event store and applying them to the state. It returns a pre-built _AppendCondition_ that can be passed with the subsequent `append` method.
 
-In this example, the `append` would fail if another user created a course with the ID `course-1234` _after_ the reconsitute of the WriteModel but _before_ the append.
+In this example, the `append` would fail if another user created a course with the ID `course-1234` _after_ the build of the DecisionModel but _before_ the append.
 
 This is one of the guarantees the library provides.
 
-# Multiple WriteModels
+# Multiple DecisionModels
 
-Often you will have multiple checks to do. We advise you separate each of these checks into small, granular _WriteModels_ each with its own dedicated purpose.
+Often you will have multiple checks to do. We advise you separate each of these checks into small, granular _DecisionModels_ each with its own dedicated purpose.
 
-For example here is another _WriteModel_ to check the existing capacity of a course:
+For example here is another _DecisionModel_ to check the existing capacity of a course:
 
 ```typescript
 export const CourseCapacity = (
@@ -151,4 +151,4 @@ const subscribeStudentToCourse: async ({ courseId, studentId }) => {
 }
 ```
 
-In this case the library still guarantees there will be no events that affect _any_ of the relevant _WriteModels_.
+In this case the library still guarantees there will be no events that affect _any_ of the relevant _DecisionModels_.
