@@ -6,12 +6,12 @@ Let's introduce an event, implemented as a class here (class is an optional appr
 ```typescript
 export class CourseWasRegisteredEvent implements EsEvent {
     public type: "courseWasRegistered" = "courseWasRegistered"
-    public tags: { courseId: string }
-    public data: { title: string; capacity: number }
+    public tags: Tags
+    public data: { courseId: string, title: string; capacity: number }
 
     constructor({ courseId, title, capacity }: { courseId: string; title: string; capacity: number }) {
-        this.tags = { courseId }
-        this.data = { title, capacity }
+        this.tags = Tags.fromObj({ courseId })  //helper to convert object to list of strings in format `<key>=<value>`
+        this.data = { courseId, title, capacity }
     }
 }
 ```
@@ -20,19 +20,19 @@ export class CourseWasRegisteredEvent implements EsEvent {
 
 The decision model (_EventHandlerWithState_) is an object that defines what events are of interest, what the default state should be and how any event seen by the handler affect that state.
 
-This example _DecisionModel_ is interested only in _courseWasRegistered_ event for courses with Id `course-1234`. The handler has a "default state" (_init_) of `false` (doesn't exist). Everytime a _courseWasRegistered_ is received, this state is changed to `true`.
+This example _DecisionModel_ is interested only in _courseWasRegistered_ event for courses with Id `1234`. The handler has a "default state" (_init_) of `false` (doesn't exist). Every time a _courseWasRegistered_ is received, this state is changed to `true`.
 
-Each eventHandler function (e.g. `courseWasRegistered`) receives the eventEnvelope and the current state, and returns the new state. Note here we have not used either of these parameters (in fact they could be ommitted)
+Each eventHandler function (e.g. `courseWasRegistered`) receives the eventEnvelope and the current state, and returns the new state. Note here we have not used either of these parameters (in fact they could be omitted)
 
 ```typescript
 const courseExists = (
     courseId: string
 ): EventHandlerWithState<{
     state: boolean
-    tagFilter: { courseId: string }
+    tagFilter: Tags
     eventHandlers: CourseWasRegisteredEvent
 }> => ({
-    tagFilter: { courseId: "course-1234" },
+    tagFilter: Tags.fromObj({ courseId: "course-1234" }),
     init: false,
     when: {
         courseWasRegistered: (eventEvenlope, state) => true
@@ -47,17 +47,17 @@ export const CourseExists = (
     courseId: string
 ): EventHandlerWithState<{
     state: boolean
-    tagFilter: { courseId: string }
+    tagFilter: Tags
     eventHandlers: CourseWasRegisteredEvent
 }> => ({
-    tagFilter: { courseId },
+    tagFilter: Tag.fromObj({ courseId }),
     init: false,
     when: {
         courseWasRegistered: () => true
     }
 })
 
-const courseExists = CourseExists("course-1234")
+const courseExists = CourseExists("1234")
 ```
 
 # Command handler:
@@ -104,7 +104,7 @@ export const CourseCapacity = (
         | StudentWasSubscribedEvent
         | StudentWasUnsubscribedEvent
 }> => ({
-    tagFilter: { courseId },
+    tagFilter: Tags.fromObj({ courseId }),
     init: { subscriberCount: 0, capacity: 0 },
     when: {
         courseWasRegistered: ({ event }) => ({
