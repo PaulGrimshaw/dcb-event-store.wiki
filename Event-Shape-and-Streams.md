@@ -6,8 +6,9 @@ Each event has a _type_ and a set of _tags_, as well as _data_:
 ```typescript
 const event: EsEvent = {
     type: "courseWasRegistered",
-    tags: { courseId: "course-1234" },
+    tags: ["courseId=1234"],
     data: {
+        courseID: "1234",
         title: "My course title",
         capacity: 10
     }
@@ -19,12 +20,13 @@ When returned from an event-store, these are wrapped in an EventEnvelope:
 ```typescript
 //Note typically you will never instantiate an EsEventEnvelope as they are returned from the store
 const eventEnvelope: EsEventEnvelope = {
-    sequenceNumber: 1234,
+    sequencePosition: 1234,
     timestamp: "2024-06-04T20:59:00Z",
     event: {
         type: "courseWasRegistered",
-        tags: { courseId: "course-1234" },
+        tags: ["courseId=1234"],
         data: {
+            courseID: "1234",
             title: "My course title",
             capacity: 10
         }
